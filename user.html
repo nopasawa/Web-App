@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>User Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-slate-100 font-sans">
+
+  <div id="dashboardContainer" class="hidden h-screen bg-slate-100">
+    <div class="flex h-full">
+      <aside class="w-64 flex-shrink-0 bg-slate-800 text-slate-200 flex flex-col">
+        <div class="h-16 flex items-center justify-center text-xl font-bold border-b border-slate-700">User Dashboard</div>
+        <nav class="flex-1 px-4 py-6 space-y-2">
+           <a href="#" id="homeMenuBtn" class="flex items-center px-4 py-2.5 rounded-lg bg-slate-700 transition-colors">
+             <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.293 2.293a1 1 0 0 1 1.414 0l7 7A1 1 0 0 1 17 11h-1v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6H3a1 1 0 0 1-.707-1.707l7-7Z" clip-rule="evenodd" /></svg>
+            หน้าแรก
+          </a>
+          <a href="#" id="allNewsMenuBtn" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-slate-700 transition-colors">
+             <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4.25A2.25 2.25 0 015.25 2h9.5A2.25 2.25 0 0117 4.25v11.5A2.25 2.25 0 0114.75 18h-9.5A2.25 2.25 0 013 15.75V4.25zM6 6a.75.75 0 000 1.5h8a.75.75 0 000-1.5H6zM6 9a.75.75 0 000 1.5h5a.75.75 0 000-1.5H6z" /></svg>
+            ข่าวประชาสัมพันธ์
+          </a>
+          <a href="#" id="docMenuBtn" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-slate-700 transition-colors">
+             <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M3.5 3.75a.25.25 0 0 1 .25-.25h12.5a.25.25 0 0 1 .25.25v12.5a.25.25 0 0 1-.25-.25H3.75a.25.25 0 0 1-.25-.25V3.75ZM4 5.25V15h12V5.25H4Z" /><path d="M5.057 5.754a.75.75 0 0 1 .958-.518l3.166 1.152a.75.75 0 0 1 0 1.22l-3.166 1.152a.75.75 0 0 1-.958-.518V5.754Z" /></svg>
+            คลังเอกสาร
+          </a>
+
+            <a href="#" id="kbMenuBtn" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-slate-700 transition-colors">
+            <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a.75.75 0 0 1 .75.75v.518a3 3 0 0 1 0 5.464V11a.75.75 0 0 1-1.5 0V8.732a3 3 0 0 1 0-5.464V2.75A.75.75 0 0 1 10 2ZM6.25 5a3.001 3.001 0 0 0 0 6.002V11a.75.75 0 0 0 1.5 0V11.002a3.001 3.001 0 0 0 0-6.002V2.75a.75.75 0 0 0-1.5 0V5Zm7.5 0a3.001 3.001 0 0 0 0 6.002V11a.75.75 0 0 0 1.5 0V11.002a3.001 3.001 0 0 0 0-6.002V2.75a.75.75 0 0 0-1.5 0V5Z" /><path d="M3 14.25a.75.75 0 0 1 .75-.75h12.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Zm0 3a.75.75 0 0 1 .75-.75h12.5a.75.75 0 0 1 0 1.5H3.75a.75.75 0 0 1-.75-.75Z" /></svg>
+            ฐานความรู้
+          </a>
+
+
+          <a href="#" id="calendarMenuBtn" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-slate-700 transition-colors">
+             <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5v1.5h10.5v-1.5H4.75Z" clip-rule="evenodd" /></svg>
+             ปฏิทินกิจกรรม
+           </a>
+
+          <a href="#" id="directoryMenuBtn" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-slate-700 transition-colors">
+            <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M10 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.465 14.493a1.25 1.25 0 0 0 .41 1.412A9.957 9.957 0 0 0 10 18c2.31 0 4.438-.784 6.125-2.095a1.25 1.25 0 0 0 .41-1.412A9.991 9.991 0 0 0 10.022 12c-2.31 0-4.438.784-6.125 2.095Z" /></svg>
+            ทำเนียบบุคลากร
+          </a>
+
+          <a href="#" id="helpdeskMenuBtn" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-slate-700 transition-colors">
+            <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M11.09 4.846a.75.75 0 0 1 .53 1.28l-2.5 2.5a.75.75 0 0 1-1.06 0l-1-1a.75.75 0 1 1 1.06-1.06l.47.47 2.03-2.03a.75.75 0 0 1 .53-.16Zm-5.022 9.182a.75.75 0 0 1 .53 1.28l-1.25 1.25a.75.75 0 1 1-1.06-1.06l.72-.72-1.55-1.55a.75.75 0 0 1 1.06-1.06l1.55 1.55Zm7.81-1.42a.75.75 0 0 1 1.06 0l1.25 1.25a.75.75 0 1 1-1.06 1.06l-.72-.72 1.55 1.55a.75.75 0 0 1-1.06 1.06l-1.55-1.55a.75.75 0 0 1 0-1.06Zm-3.52 1.94a3 3 0 1 1-4.24-4.24 3 3 0 0 1 4.24 4.24Zm-2.12-.47a1.5 1.5 0 1 0-2.12-2.12 1.5 1.5 0 0 0 2.12 2.12Z" clip-rule="evenodd" />
+            </svg>
+            แจ้งซ่อม
+          </a>
+          <a href="#" id="profileBtn" class="flex items-center px-4 py-2.5 rounded-lg hover:bg-slate-700 transition-colors">
+             <svg class="h-5 w-5 mr-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" /></svg>
+            ข้อมูลส่วนตัว
+          </a>
+        </nav>
+        <div class="p-4 border-t border-slate-700">
+            <button id="logoutBtn" class="w-full flex items-center justify-center text-center px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 transition-colors text-white">
+                 <svg class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd" /></svg>
+                Logout
+            </button>
+        </div>
+      </aside>
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 flex-shrink-0">
+          <h1 id="headerTitle" class="text-xl font-semibold text-slate-700"></h1>
+          <div class="flex items-center" id="userInfo"></div>
+        </header>
+
+        <main id="main-content" class="flex-1 overflow-y-auto p-6">
+
+          <div id="directory-section" class="hidden"></div>
+
+          <div id="home-section"></div>
+
+          <div id="news-section" class="hidden"></div>
+
+          <div id="doc-section" class="hidden"></div>
+
+          <div id="kb-section" class="hidden"></div>
+
+          <div id="calendar-section" class="hidden h-full"></div>
+
+          <div id="helpdesk-section" class="hidden">
+            <div class="bg-white rounded-lg shadow-lg w-full p-6 mb-6">
+              <h2 class="text-xl font-bold text-gray-800 mb-4">ส่งใบแจ้งซ่อม / แจ้งปัญหา</h2>
+              <form id="submitTicketForm" class="space-y-4">
+                <div>
+                  <label for="ticketTitle" class="block text-sm font-medium text-gray-700">หัวข้อ (เช่น: คอมพิวเตอร์เปิดไม่ติด, แอร์ไม่เย็น)</label>
+                  <input type="text" id="ticketTitle" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm">
+                </div>
+                <div>
+                  <label for="ticketCategory" class="block text-sm font-medium text-gray-700">หมวดหมู่</label>
+                  <select id="ticketCategory" required class="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm">
+                    <option value="IT">ปัญหา IT / คอมพิวเตอร์</option>
+                    <option value="Building">ปัญหาเกี่ยวกับอาคาร / อุปกรณ์สำนักงาน</option>
+                    <option value="Other">อื่นๆ</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="ticketDescription" class="block text-sm font-medium text-gray-700">รายละเอียดของปัญหา</label>
+                  <textarea id="ticketDescription" rows="4" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"></textarea>
+                </div>
+                <div>
+                  <label for="ticketImage" class="block text-sm font-medium text-gray-700">แนบรูปภาพประกอบ (ถ้ามี)</label>
+                  <input type="file" id="ticketImage" accept="image/*" class="mt-1 block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-violet-50 file:text-violet-700 hover:file:bg-violet-100">
+                </div>
+                <div class="text-right">
+                  <button type="submit" class="px-6 py-2 bg-indigo-600 text-white font-medium rounded-md hover:bg-indigo-700">ส่งเรื่อง</button>
+                </div>
+              </form>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg w-full p-6">
+              <h2 class="text-xl font-bold text-gray-800 mb-4">ประวัติการแจ้งซ่อมของคุณ</h2>
+              <div id="my-tickets-container" class="overflow-x-auto">
+                <p class="text-gray-500">กำลังโหลดข้อมูล...</p>
+              </div>
+            </div>
+          </div>
+          
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div id="profileModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-10 mx-auto p-5 border w-full max-w-lg shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <div id="profileDisplayView">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-medium text-gray-900">ข้อมูลส่วนตัว</h3>
+                    <button id="switchToEditProfileBtn" class="p-2 rounded-full hover:bg-gray-200" title="แก้ไขข้อมูล">
+                        <svg class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"></path></svg>
+                    </button>
+                </div>
+                <div class="text-center">
+                    <img id="displayImageUrl" src="https://via.placeholder.com/150" alt="Profile Image" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                    <h4 id="displayFullName" class="text-xl font-semibold text-gray-800"></h4>
+                    <p id="displayEmail" class="text-gray-600 mt-1"></p>
+                    <p id="displayPhoneNumber" class="text-gray-600 mt-1"></p>
+                </div>
+                <div class="text-right mt-6">
+                    <button type="button" id="closeProfileModalBtn" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300">ปิด</button>
+                </div>
+            </div>
+            <form id="profileForm" class="hidden space-y-4 px-4">
+                <h3 class="text-lg font-medium text-gray-900 text-center mb-4">แก้ไขข้อมูลส่วนตัว</h3>
+                <input type="hidden" id="currentImageUrl">
+                <div><label for="profileFullName" class="block text-sm font-medium text-gray-700">ชื่อ-นามสกุล</label><input type="text" id="profileFullName" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md"></div>
+                <div><label for="profileEmail" class="block text-sm font-medium text-gray-700">Email</label><input type="email" id="profileEmail" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md"></div>
+                <div><label for="profilePhoneNumber" class="block text-sm font-medium text-gray-700">เบอร์โทรศัพท์</label><input type="tel" id="profilePhoneNumber" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md"></div>
+                <div><label for="profileImageFile" class="block text-sm font-medium text-gray-700">เปลี่ยนรูปภาพ (ถ้าต้องการ)</label><input type="file" id="profileImageFile" accept="image/*" class="mt-1 block w-full text-sm text-gray-500"></div>
+                <div class="items-center pt-4 text-right">
+                    <button type="button" id="cancelProfileEditBtn" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300 mr-2">ยกเลิก</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">บันทึกการเปลี่ยนแปลง</button>
+                </div>
+            </form>
+        </div>
+    </div>
+  </div>
+
+  <div id="view-modal" class="fixed inset-0 bg-gray-800 bg-opacity-75 overflow-y-auto h-full w-full hidden z-50">
+      <div class="relative top-10 mx-auto p-5 border w-full max-w-3xl shadow-lg rounded-md bg-white">
+          <div class="mt-3">
+              <div class="flex justify-between items-center mb-4">
+                  <h3 id="modal-title" class="text-2xl font-bold text-gray-900"></h3>
+                  <button id="close-modal-btn" class="p-2 rounded-full hover:bg-gray-200">
+                    <svg class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                  </button>
+              </div>
+              <p id="modal-meta" class="text-sm text-gray-500 mb-4"></p>
+              <div id="modal-content" class="news-content prose max-w-none mb-6"></div>
+              <div class="border-t pt-4">
+                  <h4 class="text-lg font-semibold mb-2">แสดงความคิดเห็น</h4>
+                  <div id="comments-list" class="space-y-4 mb-4 max-h-48 overflow-y-auto"></div>
+                  <form id="comment-form">
+                      <input type="hidden" id="comment-announcement-id">
+                      <textarea id="comment-text" rows="3" required class="w-full p-2 border rounded-md" placeholder="เขียนความคิดเห็นของคุณ..."></textarea>
+                      <button type="submit" class="mt-2 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">ส่งความคิดเห็น</button>
+                  </form>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <div id="timelineModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-20 mx-auto p-5 border w-full max-w-lg shadow-lg rounded-md bg-white">
+        <div class="flex justify-between items-center mb-4 border-b pb-3">
+            <h3 class="text-lg font-medium text-gray-900">ไทม์ไลน์การแจ้งซ่อม</h3>
+            <button id="closeTimelineModalBtn" class="p-2 rounded-full hover:bg-gray-200">
+              <svg class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div id="userTimelineContainer" class="space-y-3 max-h-80 overflow-y-auto text-sm py-2">
+            <p class="text-gray-500">กำลังโหลดไทม์ไลน์...</p>
+        </div>
+    </div>
+  </div>
+  <div id="kb-view-modal" class="fixed inset-0 bg-gray-800 bg-opacity-75 overflow-y-auto h-full w-full hidden z-50">
+    <div class="relative top-10 mx-auto p-5 border w-full max-w-3xl shadow-lg rounded-md bg-white">
+        <div class="flex justify-between items-center mb-4">
+            <h3 id="kb-modal-title" class="text-2xl font-bold text-gray-900"></h3>
+            <button id="kb-close-modal-btn" class="p-2 rounded-full hover:bg-gray-200">
+              <svg class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <p id="kb-modal-meta" class="text-sm text-gray-500 mb-4"></p>
+        <div id="kb-modal-content" class="prose max-w-none"></div>
+    </div>
+</div>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const appState = {
+        token: sessionStorage.getItem('sessionToken') || null,
+        username: null,
+        allAnnouncements: [],
+        allDocuments: [],
+        allKbArticles: [],
+        allUserProfiles: []
+      };
+
+      const dom = {
+        
+        dashboardContainer: document.getElementById('dashboardContainer'),
+        logoutBtn: document.getElementById('logoutBtn'),
+        userInfo: document.getElementById('userInfo'),
+        mainContent: document.getElementById('main-content'),
+        headerTitle: document.getElementById('headerTitle'),
+        homeMenuBtn: document.getElementById('homeMenuBtn'),
+        allNewsMenuBtn: document.getElementById('allNewsMenuBtn'),
+        docMenuBtn: document.getElementById('docMenuBtn'),
+        calendarMenuBtn: document.getElementById('calendarMenuBtn'),
+        helpdeskMenuBtn: document.getElementById('helpdeskMenuBtn'),
+        submitTicketForm: document.getElementById('submitTicketForm'),
+        myTicketsContainer: document.getElementById('my-tickets-container'),
+        timelineModal: document.getElementById('timelineModal'),
+        closeTimelineModalBtn: document.getElementById('closeTimelineModalBtn'),
+        userTimelineContainer: document.getElementById('userTimelineContainer'),
+        viewModal: document.getElementById('view-modal'),
+        closeModalBtn: document.getElementById('close-modal-btn'),
+        modalTitle: document.getElementById('modal-title'),
+        modalMeta: document.getElementById('modal-meta'),
+        modalContent: document.getElementById('modal-content'),
+        commentForm: document.getElementById('comment-form'),
+        commentText: document.getElementById('comment-text'),
+        commentAnnouncementId: document.getElementById('comment-announcement-id'),
+        commentsList: document.getElementById('comments-list'),
+        profileBtn: document.getElementById('profileBtn'),
+        profileModal: document.getElementById('profileModal'),
+        profileDisplayView: document.getElementById('profileDisplayView'),
+        profileForm: document.getElementById('profileForm'),
+        switchToEditProfileBtn: document.getElementById('switchToEditProfileBtn'),
+        cancelProfileEditBtn: document.getElementById('cancelProfileEditBtn'),
+        closeProfileModalBtn: document.getElementById('closeProfileModalBtn'),
+        kbMenuBtn: document.getElementById('kbMenuBtn'),
+        directoryMenuBtn: document.getElementById('directoryMenuBtn')
+      };
+
+      const mainContentSections = {
+        home: document.getElementById('home-section'),
+        news: document.getElementById('news-section'),
+        docs: document.getElementById('doc-section'),
+        calendar: document.getElementById('calendar-section'),
+        helpdesk: document.getElementById('helpdesk-section'),
+        kb: document.getElementById('kb-section'),
+        directory: document.getElementById('directory-section')
+      };
+      
+      const showGlobalLoader = () => {
+        Swal.fire({
+          title: 'กำลังโหลดข้อมูล...',
+          text: 'กรุณารอสักครู่',
+          showConfirmButton: false,
+          allowOutsideClick: false,
+          allowEscapeKey: false,
+          willOpen: () => {
+            Swal.showLoading();
+          }
+        });
+      };
+
+      const hideGlobalLoader = () => {
+        Swal.close();
+      };
+      
+
+      const renderKbPage = () => {
+    dom.headerTitle.textContent = 'ฐานความรู้';
+    deactivateAllMenus();
+    hideAllSections();
+    dom.kbMenuBtn.classList.add('bg-slate-700');
+    mainContentSections.kb.classList.remove('hidden');
+
+    serverCall('getKbArticles', null, (articles) => {
+        appState.allKbArticles = articles;
+        let contentHTML = `
+        <div class="bg-white rounded-lg shadow-lg p-4">
+          <div class="mb-4">
+            <input type="text" id="kbSearch" class="block w-full px-4 py-2 border border-gray-300 rounded-md" placeholder="ค้นหาบทความ...">
+          </div>
+          <div id="kb-list-container"></div>
+        </div>`;
+        mainContentSections.kb.innerHTML = contentHTML;
+        displayKbArticles(articles);
+
+        document.getElementById('kbSearch').addEventListener('keyup', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = appState.allKbArticles.filter(a => 
+                a.Title.toLowerCase().includes(searchTerm) || 
+                a.Category.toLowerCase().includes(searchTerm) ||
+                a.Content.toLowerCase().includes(searchTerm)
+            );
+            displayKbArticles(filtered);
+        });
+    });
+  };
+
+
+// --- 👇👇👇 เพิ่ม 2 ฟังก์ชันนี้เข้าไปครับ ---
+      const renderDirectoryPage = () => {
+        dom.headerTitle.textContent = 'ทำเนียบบุคลากร';
+        deactivateAllMenus();
+        hideAllSections();
+        dom.directoryMenuBtn.classList.add('bg-slate-700');
+        mainContentSections.directory.classList.remove('hidden');
+
+        serverCall('getAllUserProfiles', null, (profiles) => {
+            appState.allUserProfiles = profiles;
+            let contentHTML = `
+            <div class="bg-white rounded-lg shadow-lg p-4">
+              <div class="mb-6">
+                <input type="text" id="directorySearch" class="block w-full px-4 py-2 border border-gray-300 rounded-md" placeholder="ค้นหาตามชื่อ, แผนก, หรือตำแหน่ง...">
+              </div>
+              <div id="directory-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              </div>
+            </div>`;
+            mainContentSections.directory.innerHTML = contentHTML;
+            displayDirectory(profiles);
+            
+            document.getElementById('directorySearch').addEventListener('keyup', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const filtered = appState.allUserProfiles.filter(p => 
+                    p.fullName.toLowerCase().includes(searchTerm) ||
+                    p.position.toLowerCase().includes(searchTerm) ||
+                    p.department.toLowerCase().includes(searchTerm)
+                );
+                displayDirectory(filtered);
+            });
+        });
+      };
+
+      const displayDirectory = (profiles) => {
+          const container = document.getElementById('directory-list-container');
+          if (!profiles || profiles.length === 0) {
+              container.innerHTML = `<p class="text-center text-gray-500 col-span-full">ไม่พบข้อมูล</p>`;
+              return;
+          }
+          let html = '';
+          profiles.forEach(p => {
+              const profileImg = p.imageUrl || 'https://via.placeholder.com/150';
+              html += `
+              <div class="bg-gray-50 border rounded-lg p-4 flex flex-col items-center text-center">
+                <img src="${profileImg}" alt="Profile image of ${p.fullName}" class="w-24 h-24 rounded-full object-cover mb-4">
+                <h4 class="text-lg font-bold text-gray-800">${p.fullName}</h4>
+                <p class="text-sm text-indigo-600">${p.position || ''}</p>
+                <p class="text-sm text-gray-500 mb-2">${p.department || ''}</p>
+                <div class="text-xs text-gray-600 space-y-1">
+                  ${p.email ? `<div>📧 <a href="mailto:${p.email}" class="hover:underline">${p.email}</a></div>` : ''}
+                  ${p.phoneNumber ? `<div>📞 ${p.phoneNumber}</div>` : ''}
+                </div>
+              </div>
+              `;
+          });
+          container.innerHTML = html;
+      };
+
+
+  const displayKbArticles = (articles) => {
+      const container = document.getElementById('kb-list-container');
+      if (!articles || articles.length === 0) {
+          container.innerHTML = `<p class="text-center text-gray-500 py-8">ไม่พบบทความ</p>`;
+          return;
+      }
+
+      let html = '<div class="divide-y divide-gray-200">';
+      articles.forEach(article => {
+          const date = new Date(article.LastUpdatedAt).toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
+          html += `
+          <div class="py-4 cursor-pointer hover:bg-gray-50 view-kb-btn" data-article-id="${article.ArticleID}">
+              <p class="text-lg font-semibold text-indigo-700">${article.Title}</p>
+              <p class="text-sm text-gray-500">หมวดหมู่: ${article.Category} | อัปเดตล่าสุด: ${date}</p>
+          </div>`;
+      });
+      html += '</div>';
+      container.innerHTML = html;
+  };
+
+      const showDashboard = (username) => {
+        appState.username = username;
+        dom.userInfo.innerHTML = `<span class="font-medium text-slate-600">Welcome, ${username}</span>`;
+        dom.dashboardContainer.classList.remove('hidden');
+        renderHomepage();
+      };
+      
+      const redirectToLogin = () => {
+        const url = sessionStorage.getItem('webAppUrl');
+        sessionStorage.removeItem('sessionToken');
+        sessionStorage.removeItem('webAppUrl');
+        
+        if (url && url !== "undefined") {
+            window.top.location.href = url;
+        } else {
+            window.top.location.reload();
+        }
+      };
+
+      const serverCall = (funcName, data, success, failure) => {
+        if (!appState.token) { 
+          redirectToLogin();
+          return; 
+        }
+        showGlobalLoader();
+        const payload = data || {};
+        payload.token = appState.token;
+        google.script.run
+          .withSuccessHandler(res => {
+              hideGlobalLoader();
+              if (success) success(res);
+          })
+          .withFailureHandler(err => {
+              hideGlobalLoader();
+              Swal.fire('เกิดข้อผิดพลาด', err.message, 'error');
+              if (failure) failure(err);
+          })
+          [funcName](payload);
+      };
+      
+      const deactivateAllMenus = () => {
+        dom.homeMenuBtn.classList.remove('bg-slate-700');
+        dom.allNewsMenuBtn.classList.remove('bg-slate-700');
+        dom.docMenuBtn.classList.remove('bg-slate-700');
+        dom.calendarMenuBtn.classList.remove('bg-slate-700');
+        dom.helpdeskMenuBtn.classList.remove('bg-slate-700');
+        dom.kbMenuBtn.classList.remove('bg-slate-700');
+        dom.directoryMenuBtn.classList.remove('bg-slate-700');
+      };
+
+      const hideAllSections = () => {
+        Object.values(mainContentSections).forEach(section => {
+            if(section) section.classList.add('hidden');
+        });
+      };
+
+      const renderHomepage = () => {
+        dom.headerTitle.textContent = 'ภาพรวม';
+        deactivateAllMenus();
+        hideAllSections();
+        dom.homeMenuBtn.classList.add('bg-slate-700');
+        mainContentSections.home.classList.remove('hidden');
+
+
+        mainContentSections.home.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+              <h3 class="text-lg font-semibold text-gray-700 mb-4">ข่าวสารล่าสุด</h3>
+              <div id="summary-announcement" class="flex-grow"><p class="text-gray-500">กำลังโหลด...</p></div>
+              <a href="#" onclick="document.getElementById('allNewsMenuBtn').click(); return false;" class="mt-4 text-sm font-medium text-indigo-600 hover:text-indigo-800 self-start">ดูข่าวทั้งหมด →</a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+              <h3 class="text-lg font-semibold text-gray-700 mb-4">เอกสารล่าสุด</h3>
+              <div id="summary-document" class="flex-grow"><p class="text-gray-500">กำลังโหลด...</p></div>
+              <a href="#" onclick="document.getElementById('docMenuBtn').click(); return false;" class="mt-4 text-sm font-medium text-indigo-600 hover:text-indigo-800 self-start">เปิดคลังเอกสาร →</a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+              <h3 class="text-lg font-semibold text-gray-700 mb-4">กิจกรรมที่ใกล้จะมาถึง</h3>
+              <div id="summary-calendar" class="flex-grow"><p class="text-gray-500">กำลังโหลด...</p></div>
+              <a href="#" onclick="document.getElementById('calendarMenuBtn').click(); return false;" class="mt-4 text-sm font-medium text-indigo-600 hover:text-indigo-800 self-start">เปิดปฏิทิน →</a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+              <h3 class="text-lg font-semibold text-gray-700 mb-4">อัปเดตแจ้งซ่อมล่าสุด</h3>
+              <div id="summary-helpdesk" class="flex-grow"><p class="text-gray-500">กำลังโหลด...</p></div>
+              <a href="#" onclick="document.getElementById('helpdeskMenuBtn').click(); return false;" class="mt-4 text-sm font-medium text-indigo-600 hover:text-indigo-800 self-start">ไปที่ระบบแจ้งซ่อม →</a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 flex flex-col">
+              <h3 class="text-lg font-semibold text-gray-700 mb-4">ฐานความรู้ล่าสุด</h3>
+              <div id="summary-kb" class="flex-grow"><p class="text-gray-500">กำลังโหลด...</p></div>
+              <a href="#" onclick="document.getElementById('kbMenuBtn').click(); return false;" class="mt-4 text-sm font-medium text-indigo-600 hover:text-indigo-800 self-start">เปิดฐานความรู้ →</a>
+            </div>
+
+          </div>
+        `;
+
+        serverCall('getUserDashboardSummary', null, (summary) => {
+          const announcementEl = document.getElementById('summary-announcement');
+          if (summary.latestAnnouncement) {
+            const news = summary.latestAnnouncement;
+            const formattedDate = new Date(news.Timestamp).toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' });
+            announcementEl.innerHTML = `
+              <h4 class="font-bold text-gray-800">${news.Title}</h4>
+              <p class="text-sm text-gray-500 mt-1">โดย ${news.Author}</p>
+              <p class="text-sm text-gray-500">${formattedDate}</p>
+            `;
+          } else {
+            announcementEl.innerHTML = '<p class="text-gray-500">ยังไม่มีข่าวประชาสัมพันธ์</p>';
+          }
+
+          const documentEl = document.getElementById('summary-document');
+          if (summary.latestDocument) {
+            const doc = summary.latestDocument;
+            const formattedDate = new Date(doc.Timestamp).toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' });
+            documentEl.innerHTML = `
+              <h4 class="font-bold text-gray-800">${doc.Title}</h4>
+              <p class="text-sm text-gray-500 mt-1">หมวดหมู่: ${doc.Category}</p>
+              <p class="text-sm text-gray-500">วันที่: ${formattedDate}</p>
+            `;
+          } else {
+            documentEl.innerHTML = '<p class="text-gray-500">ยังไม่มีเอกสารในคลัง</p>';
+          }
+
+          const calendarEl = document.getElementById('summary-calendar');
+          if (summary.upcomingEvent) {
+            const event = summary.upcomingEvent;
+            const eventDate = new Date(event.startTime).toLocaleString('th-TH', { dateStyle: 'full', timeStyle: 'short' });
+            calendarEl.innerHTML = `
+              <h4 class="font-bold text-gray-800">${event.title}</h4>
+              <p class="text-sm text-gray-500 mt-1">${eventDate} น.</p>
+              ${event.location ? `<p class="text-sm text-gray-500">สถานที่: ${event.location}</p>` : ''}
+            `;
+          } else {
+            calendarEl.innerHTML = '<p class="text-gray-500">ไม่มีกิจกรรมที่กำลังจะมาถึง</p>';
+          }
+
+      // แสดงผลการ์ดแจ้งซ่อม
+          const helpdeskEl = document.getElementById('summary-helpdesk');
+          if (summary.latestTicket) {
+            const ticket = summary.latestTicket;
+            let statusClass = '';
+            switch(ticket.Status) {
+                case 'ใหม่':
+                    statusClass = 'text-blue-600';
+                    break;
+                case 'กำลังดำเนินการ':
+                    statusClass = 'text-yellow-600';
+                    break;
+                case 'แก้ไขแล้ว':
+                case 'ปิดงาน':
+                    statusClass = 'text-green-600';
+                    break;
+                default:
+                    statusClass = 'text-gray-600';
+            }
+            helpdeskEl.innerHTML = `
+              <h4 class="font-bold text-gray-800 truncate">${ticket.Title}</h4>
+              <p class="text-sm text-gray-500 mt-1">Ticket ID: ${ticket.TicketID}</p>
+              <p class="text-sm font-semibold ${statusClass}">สถานะ: ${ticket.Status}</p>
+            `;
+          } else {
+            helpdeskEl.innerHTML = '<p class="text-gray-500">คุณยังไม่มีรายการแจ้งซ่อม</p>';
+          }
+
+           // แสดงผลการ์ดฐานความรู้
+          const kbEl = document.getElementById('summary-kb');
+          if (summary.latestKbArticle) {
+            const article = summary.latestKbArticle;
+            const formattedDate = new Date(article.LastUpdatedAt).toLocaleDateString('th-TH', { day: 'numeric', month: 'long' });
+            kbEl.innerHTML = `
+              <h4 class="font-bold text-gray-800 truncate">${article.Title}</h4>
+              <p class="text-sm text-gray-500 mt-1">หมวดหมู่: ${article.Category}</p>
+              <p class="text-sm text-gray-500">อัปเดตล่าสุด: ${formattedDate}</p>
+            `;
+          } else {
+            kbEl.innerHTML = '<p class="text-gray-500">ยังไม่มีบทความในฐานความรู้</p>';
+          }
+
+        });
+      };
+
+      const renderAllNewsPage = () => {
+        dom.headerTitle.textContent = 'ข่าวประชาสัมพันธ์ทั้งหมด';
+        deactivateAllMenus();
+        hideAllSections();
+        dom.allNewsMenuBtn.classList.add('bg-slate-700');
+        mainContentSections.news.classList.remove('hidden');
+
+        serverCall('getAnnouncementsForUser', null, (data) => {
+          appState.allAnnouncements = data;
+          if (!data || data.length === 0) {
+            mainContentSections.news.innerHTML = `<p class="text-center text-gray-500">ยังไม่มีข่าวประชาสัมพันธ์</p>`;
+            return;
+          }
+          let tableHTML = `<div class="bg-white rounded-lg shadow-lg p-4"><table class="min-w-full divide-y divide-gray-200"><thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">วันที่</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">หัวข้อ</th><th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">ดูรายละเอียด</th></tr></thead><tbody class="bg-white divide-y divide-gray-200">`;
+          data.slice().reverse().forEach(row => {
+            const formattedDate = new Date(row.Timestamp).toLocaleString('th-TH', { dateStyle: 'short'});
+            tableHTML += `<tr class="hover:bg-gray-50"><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formattedDate}</td><td class="px-6 py-4 text-sm font-medium text-gray-900">${row.Title}</td><td class="px-6 py-4 text-sm font-medium text-right"><button title="ดูรายละเอียด" class="view-btn text-indigo-600 hover:text-indigo-900" data-row-number="${row.rowNumber}"><svg class="h-6 w-6 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg></button></td></tr>`;
+          });
+          tableHTML += `</tbody></table></div>`;
+          mainContentSections.news.innerHTML = tableHTML;
+        }, (err) => mainContentSections.news.innerHTML = `<p class="text-red-500">${err.message}</p>`);
+      };
+      
+      const renderDocLibraryPage = () => {
+        dom.headerTitle.textContent = 'คลังเอกสาร';
+        deactivateAllMenus();
+        hideAllSections();
+        dom.docMenuBtn.classList.add('bg-slate-700');
+        mainContentSections.docs.classList.remove('hidden');
+        
+        serverCall('getDocuments', null, (docs) => {
+          appState.allDocuments = docs;
+          let contentHTML = `
+            <div class="bg-white rounded-lg shadow-lg p-4">
+              <div class="mb-4">
+                <input type="text" id="docSearch" class="block w-full px-4 py-2 border border-gray-300 rounded-md" placeholder="ค้นหาเอกสารตามชื่อ หรือหมวดหมู่...">
+              </div>
+              <div id="doc-list-container"></div>
+            </div>`;
+          mainContentSections.docs.innerHTML = contentHTML;
+          displayDocuments(docs);
+          
+          document.getElementById('docSearch').addEventListener('keyup', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredDocs = appState.allDocuments.filter(doc => 
+              doc.Title.toLowerCase().includes(searchTerm) || 
+              doc.Category.toLowerCase().includes(searchTerm)
+            );
+            displayDocuments(filteredDocs);
+          });
+        }, (err) => {
+          mainContentSections.docs.innerHTML = `<p class="text-red-500">${err.message}</p>`;
+        });
+      };
+      
+      const displayDocuments = (docs) => {
+        const container = document.getElementById('doc-list-container');
+        if (!docs || docs.length === 0) {
+          container.innerHTML = `<p class="text-center text-gray-500 py-8">ไม่พบเอกสาร</p>`;
+          return;
+        }
+        
+        let docsHTML = '<div class="divide-y divide-gray-200">';
+        docs.slice().reverse().forEach(doc => {
+          const formattedDate = new Date(doc.Timestamp).toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
+          docsHTML += `
+            <div class="flex items-center justify-between py-4">
+              <div>
+                <p class="text-lg font-semibold text-gray-800">${doc.Title}</p>
+                <p class="text-sm text-gray-500">หมวดหมู่: ${doc.Category} | อัปโหลด: ${formattedDate}</p>
+              </div>
+              <a href="${doc.DownloadURL}" target="_blank" class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700">ดาวน์โหลด</a>
+            </div>
+          `;
+        });
+        docsHTML += '</div>';
+        container.innerHTML = docsHTML;
+      };
+
+      const renderCalendarPage = () => {
+        dom.headerTitle.textContent = 'ปฏิทินกิจกรรม';
+        deactivateAllMenus();
+        hideAllSections();
+        dom.calendarMenuBtn.classList.add('bg-slate-700');
+        mainContentSections.calendar.classList.remove('hidden');
+
+        serverCall('getCalendarEmbedUrl', null, (url) => {
+          if (url.includes("YOUR_CALENDAR_ID_GOES_HERE")) {
+            mainContentSections.calendar.innerHTML = `<div class="bg-white rounded-lg shadow-lg w-full p-6 text-center"><p class="text-red-500 font-semibold">ข้อผิดพลาด: ยังไม่ได้ตั้งค่า Calendar ID ในไฟล์ code.gs</p></div>`;
+          } else {
+            mainContentSections.calendar.innerHTML = `
+              <div class="bg-white rounded-lg shadow-lg w-full h-full p-2">
+                <iframe src="${url}" style="border: 0" width="100%" height="100%" frameborder="0" scrolling="no"></iframe>
+              </div>
+            `;
+          }
+        }, (err) => {
+           mainContentSections.calendar.innerHTML = `<p class="text-red-500">${err.message}</p>`;
+        });
+      };
+
+      const renderHelpdeskPage = () => {
+          dom.headerTitle.textContent = 'ระบบแจ้งซ่อม';
+          deactivateAllMenus();
+          hideAllSections();
+          dom.helpdeskMenuBtn.classList.add('bg-slate-700');
+          mainContentSections.helpdesk.classList.remove('hidden');
+          fetchAndDisplayMyTickets();
+      };
+
+      const fetchAndDisplayMyTickets = () => {
+        serverCall('getTicketsForUser', null, (tickets) => {
+          if (!tickets || tickets.length === 0) {
+            dom.myTicketsContainer.innerHTML = `<p class="text-center text-gray-500 py-4">คุณยังไม่มีรายการแจ้งซ่อม</p>`;
+            return;
+          }
+          let tableHTML = `<table class="min-w-full divide-y divide-gray-200"><thead class="bg-gray-50"><tr>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ticket ID</th>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">วันที่แจ้ง</th>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">เรื่อง</th>
+            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">สถานะ</th>
+            <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">ไทม์ไลน์</th>
+            </tr></thead><tbody class="bg-white divide-y divide-gray-200">`;
+          
+          tickets.forEach(ticket => {
+            const formattedDate = new Date(ticket.Timestamp).toLocaleString('th-TH');
+            let statusClass = '';
+            switch(ticket.Status) {
+                case 'ใหม่': statusClass = 'bg-blue-100 text-blue-800'; break;
+                case 'กำลังดำเนินการ': statusClass = 'bg-yellow-100 text-yellow-800'; break;
+                case 'แก้ไขแล้ว':
+                case 'ปิดงาน': statusClass = 'bg-green-100 text-green-800'; break;
+                default: statusClass = 'bg-gray-100 text-gray-800';
+            }
+            tableHTML += `<tr class="hover:bg-gray-50">
+              <td class="px-4 py-4 text-sm font-mono text-gray-600">${ticket.TicketID}</td>
+              <td class="px-4 py-4 text-sm text-gray-500">${formattedDate}</td>
+              <td class="px-4 py-4 text-sm font-medium text-gray-900">${ticket.Title}</td>
+              <td class="px-4 py-4 text-sm"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">${ticket.Status}</span></td>
+              <td class="px-4 py-4 text-sm text-center">
+                <button class="view-timeline-btn text-indigo-600 hover:text-indigo-900 font-medium" data-ticket-id="${ticket.TicketID}">ดูไทม์ไลน์</button>
+              </td>
+              </tr>`;
+          });
+          tableHTML += `</tbody></table>`;
+          dom.myTicketsContainer.innerHTML = tableHTML;
+        });
+      };
+
+      const displayUserTicketTimeline = (logs) => {
+          if (!logs || logs.length === 0) {
+            dom.userTimelineContainer.innerHTML = `<p class="text-gray-500">ไม่มีประวัติการอัปเดต</p>`;
+            return;
+          }
+          let timelineHTML = '';
+          logs.forEach(log => {
+            const logDate = new Date(log.Timestamp).toLocaleString('th-TH');
+            timelineHTML += `
+              <div class="flex items-start">
+                <div class="flex-shrink-0 text-gray-500 text-xs mt-1 w-32">${logDate}</div>
+                <div class="ml-2">
+                  <p class="text-gray-800">${log.Action}</p>
+                  <p class="text-xs text-gray-400">โดย: ${log.UpdatedBy}</p>
+                </div>
+              </div>
+            `;
+          });
+          dom.userTimelineContainer.innerHTML = timelineHTML;
+      };
+
+      const openViewModal = (rowNumber) => {
+          const news = appState.allAnnouncements.find(n => n.rowNumber == rowNumber);
+          if (!news) return;
+
+          const formattedDate = new Date(news.Timestamp).toLocaleString('th-TH', { dateStyle: 'long', timeStyle: 'short' });
+          dom.modalTitle.textContent = news.Title;
+          dom.modalMeta.textContent = `โดย ${news.Author} - ${formattedDate}`;
+          dom.modalContent.innerHTML = news.Content;
+          dom.commentAnnouncementId.value = rowNumber;
+          
+          fetchAndDisplayComments(rowNumber);
+          
+          dom.viewModal.classList.remove('hidden');
+      };
+      
+      const fetchAndDisplayComments = (rowNumber) => {
+          serverCall('getComments', { announcementRowNumber: rowNumber }, (comments) => {
+            if(!comments || comments.length === 0) {
+              dom.commentsList.innerHTML = `<p class="text-xs text-gray-500">ยังไม่มีความคิดเห็น</p>`;
+              return;
+            }
+            let commentsHTML = '';
+            comments.slice().reverse().forEach(c => {
+              const formattedDate = new Date(c.Timestamp).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short'});
+              commentsHTML += `<div class="bg-gray-100 p-2 rounded-md"><p class="text-sm">${c.Comment}</p><p class="text-xs text-gray-500 text-right">โดย ${c.Author} - ${formattedDate}</p></div>`;
+            });
+            dom.commentsList.innerHTML = commentsHTML;
+          }, (err) => dom.commentsList.innerHTML = `<p class="text-red-500 text-xs">${err.message}</p>`);
+      };
+      
+      const populateProfileData = (profile) => {
+          document.getElementById('displayImageUrl').src = profile.imageUrl || 'https://via.placeholder.com/150';
+          document.getElementById('displayFullName').textContent = profile.fullName || 'N/A';
+          document.getElementById('displayEmail').textContent = profile.email || 'N/A';
+          document.getElementById('displayPhoneNumber').textContent = profile.phoneNumber || 'N/A';
+          document.getElementById('profileFullName').value = profile.fullName || '';
+          document.getElementById('profileEmail').value = profile.email || '';
+          document.getElementById('profilePhoneNumber').value = profile.phoneNumber || '';
+          document.getElementById('currentImageUrl').value = profile.imageUrl || '';
+          document.getElementById('profileImageFile').value = '';
+      };
+
+      // --- EVENT LISTENERS ---
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+
+        // Menu Clicks
+        if (target.closest('#homeMenuBtn')) { e.preventDefault(); renderHomepage(); }
+        if (target.closest('#allNewsMenuBtn')) { e.preventDefault(); renderAllNewsPage(); }
+        if (target.closest('#docMenuBtn')) { e.preventDefault(); renderDocLibraryPage(); }
+        if (target.closest('#kbMenuBtn')) { e.preventDefault(); renderKbPage(); }
+        if (target.closest('#directoryMenuBtn')) { e.preventDefault(); renderDirectoryPage(); }
+        if (target.closest('#calendarMenuBtn')) { e.preventDefault(); renderCalendarPage(); }
+        if (target.closest('#helpdeskMenuBtn')) { e.preventDefault(); renderHelpdeskPage(); }
+        
+        // Logout
+        if (target.closest('#logoutBtn')) {
+            if (appState.token) {
+                google.script.run.logoutUser({ token: appState.token });
+            }
+            redirectToLogin();
+        }
+
+        // View News Modal
+        const viewBtn = target.closest('.view-btn');
+        if (viewBtn) {
+            openViewModal(viewBtn.dataset.rowNumber);
+        }
+
+        // View Knowledge Base Modal
+        const kbViewBtn = target.closest('.view-kb-btn');
+        if (kbViewBtn) {
+            const article = appState.allKbArticles.find(a => a.ArticleID === kbViewBtn.dataset.articleId);
+            if (article) {
+                document.getElementById('kb-modal-title').textContent = article.Title;
+                const date = new Date(article.LastUpdatedAt).toLocaleString('th-TH');
+                document.getElementById('kb-modal-meta').textContent = `โดย ${article.Author} | อัปเดตล่าสุด: ${date}`;
+                document.getElementById('kb-modal-content').innerHTML = article.Content;
+                document.getElementById('kb-view-modal').classList.remove('hidden');
+            }
+        }
+        
+        // View Timeline Modal
+        const timelineBtn = target.closest('.view-timeline-btn');
+        if (timelineBtn) {
+            const ticketId = timelineBtn.dataset.ticketId;
+            dom.userTimelineContainer.innerHTML = `<p class="text-gray-500">กำลังโหลดไทม์ไลน์...</p>`;
+            dom.timelineModal.classList.remove('hidden');
+            serverCall('getTicketTimelineForUser', { ticketId }, (logs) => {
+                displayUserTicketTimeline(logs);
+            });
+        }
+
+        // Close Modals
+        if (target.closest('#close-modal-btn')) { dom.viewModal.classList.add('hidden'); }
+        if (target.closest('#closeTimelineModalBtn')) { dom.timelineModal.classList.add('hidden'); }
+        if (target.closest('#kb-close-modal-btn')) { document.getElementById('kb-view-modal').classList.add('hidden'); }
+
+        // Profile Modal
+        if (target.closest('#profileBtn')) {
+            e.preventDefault();
+            serverCall('getUserProfile', null, (profile) => {
+                populateProfileData(profile);
+                dom.profileDisplayView.classList.remove('hidden');
+                dom.profileForm.classList.add('hidden');
+                dom.profileModal.classList.remove('hidden'); 
+            }, (err) => Swal.fire('ผิดพลาด!', err.message, 'error'));
+        }
+        if (target.closest('#switchToEditProfileBtn')) { dom.profileDisplayView.classList.add('hidden'); dom.profileForm.classList.remove('hidden'); }
+        if (target.closest('#cancelProfileEditBtn')) { dom.profileForm.classList.add('hidden'); dom.profileDisplayView.classList.remove('hidden'); }
+        if (target.closest('#closeProfileModalBtn')) { dom.profileModal.classList.add('hidden'); }
+      });
+
+      // --- Form Submissions ---
+      if(dom.submitTicketForm) {
+        dom.submitTicketForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const submitButton = dom.submitTicketForm.querySelector('button[type="submit"]');
+          submitButton.disabled = true;
+          submitButton.textContent = 'กำลังส่ง...';
+
+          const ticketData = {
+            title: document.getElementById('ticketTitle').value,
+            category: document.getElementById('ticketCategory').value,
+            description: document.getElementById('ticketDescription').value,
+            base64Data: null,
+            fileName: null
+          };
+          
+          const file = document.getElementById('ticketImage').files[0];
+
+          const sendDataToServer = () => {
+            serverCall('submitTicket', { ticketData }, (response) => {
+              Swal.fire('สำเร็จ!', response.message, 'success');
+              dom.submitTicketForm.reset();
+              fetchAndDisplayMyTickets();
+              submitButton.disabled = false;
+              submitButton.textContent = 'ส่งเรื่อง';
+            }, (err) => {
+              submitButton.disabled = false;
+              submitButton.textContent = 'ส่งเรื่อง';
+            });
+          };
+
+          if (file) {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onloadend = () => {
+              ticketData.base64Data = reader.result;
+              ticketData.fileName = file.name;
+              sendDataToServer();
+            };
+          } else {
+            sendDataToServer();
+          }
+        });
+      }
+
+      if(dom.commentForm) {
+        dom.commentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const payload = {
+                announcementRowNumber: dom.commentAnnouncementId.value,
+                commentText: dom.commentText.value
+            };
+            serverCall('saveComment', payload, (res) => {
+                dom.commentText.value = '';
+                fetchAndDisplayComments(payload.announcementRowNumber);
+            }, (err) => Swal.fire('ผิดพลาด', err.message, 'error'));
+        });
+      }
+      
+      if(dom.profileForm) {
+        dom.profileForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const submitButton = dom.profileForm.querySelector('button[type="submit"]');
+          submitButton.disabled = true;
+          submitButton.innerHTML = `<svg class="animate-spin inline-block -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>กำลังบันทึก...`;
+          
+          const profileData = {
+            fullName: document.getElementById('profileFullName').value,
+            email: document.getElementById('profileEmail').value,
+            phoneNumber: document.getElementById('profilePhoneNumber').value,
+            currentImageUrl: document.getElementById('currentImageUrl').value,
+            base64Data: null, fileName: null
+          };
+          const file = document.getElementById('profileImageFile').files[0];
+          
+          const sendData = () => {
+              serverCall('updateUserProfile', { profileData }, (res) => {
+                  Swal.fire('สำเร็จ!', res.message, 'success');
+                  populateProfileData(res.updatedProfile);
+                  dom.profileForm.classList.add('hidden');
+                  dom.profileDisplayView.classList.remove('hidden');
+                  submitButton.disabled = false;
+                  submitButton.innerHTML = 'บันทึกการเปลี่ยนแปลง';
+              }, (err) => {
+                  Swal.fire('ผิดพลาด!', err.message, 'error');
+                  submitButton.disabled = false;
+                  submitButton.innerHTML = 'บันทึกการเปลี่ยนแปลง';
+              });
+          };
+        
+          if (file) {
+              const reader = new FileReader();
+              reader.readAsDataURL(file);
+              reader.onloadend = () => {
+                profileData.base64Data = reader.result;
+                profileData.fileName = file.name;
+                sendData();
+              };
+          } else {
+              sendData();
+          }
+        });
+      }
+
+      
+      
+      const checkInitialAuth = () => {
+        appState.token = sessionStorage.getItem('sessionToken') || null;
+        if (appState.token) {
+          google.script.run
+            .withSuccessHandler(authResult => {
+              hideGlobalLoader();
+              if (authResult.isAuthenticated && authResult.role === 'user') { 
+                showDashboard(authResult.username); 
+              } else {
+                document.body.innerHTML = `<div class="flex items-center justify-center h-screen bg-slate-100">
+                      <div class="text-center p-8 bg-white rounded-lg shadow-lg">
+                          <h2 class="text-2xl font-bold text-red-600">Access Denied</h2>
+                          <p class="text-gray-600 mt-2">You do not have permission or your session expired.</p>
+                          <button onclick="window.top.location.href='${sessionStorage.getItem('webAppUrl') || ''}'" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md">Go to Login</button>
+                      </div>
+                  </div>`;
+              }
+            })
+            .withFailureHandler(err => { 
+                console.error("Auth check failed:", err);
+                redirectToLogin(); 
+            })
+            .checkAuth({ token: appState.token });
+        } else { 
+          const webAppUrl = sessionStorage.getItem('webAppUrl');
+          if (webAppUrl && webAppUrl !== "undefined") {
+              window.top.location.href = webAppUrl;
+          } else {
+                document.body.innerHTML = `<div class="flex items-center justify-center h-screen"><p>Redirecting to login...</p></div>`;
+                google.script.run.withSuccessHandler(url => {
+                  if(url){
+                    sessionStorage.setItem('webAppUrl', url);
+                    window.top.location.href = url;
+                  }
+                }).getWebAppUrl();
+          }
+        }
+      };
+      
+      checkInitialAuth();
+    });
+  </script>
+</body>
+</html>

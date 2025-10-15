@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF--8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+<body class="bg-slate-100 font-sans">
+
+
+  
+  <div id="authContainer" class="flex items-center justify-center h-screen">
+    <div class="w-full max-w-md bg-white p-8 rounded-lg shadow-lg">
+      <form id="loginForm">
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Login</h2>
+        <div id="loginStatus" class="text-center mb-4 font-medium text-red-600"></div>
+        <div class="space-y-4">
+          <div><label for="loginUsername" class="block text-sm font-medium text-gray-700">Username</label><input type="text" id="loginUsername" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"></div>
+          <div><label for="loginPassword" class="block text-sm font-medium text-gray-700">Password</label><input type="password" id="loginPassword" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"></div>
+          <button type="submit" class="w-full py-2 px-4 bg-indigo-600 text-white font-medium rounded-md hover:bg-indigo-700">Login</button>
+        </div>
+        <p class="text-center text-sm text-gray-600 mt-4">ยังไม่มีบัญชี? <a href="#" id="showRegister" class="text-indigo-600 hover:underline">ลงทะเบียนที่นี่</a></p>
+      </form>
+      <form id="registerForm" class="hidden">
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Register</h2>
+        <div id="registerStatus" class="text-center mb-4 font-medium"></div>
+        <div class="space-y-4">
+          <div><label for="registerUsername" class="block text-sm font-medium text-gray-700">Username</label><input type="text" id="registerUsername" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"></div>
+          <div><label for="registerPassword" class="block text-sm font-medium text-gray-700">Password</label><input type="password" id="registerPassword" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"></div>
+          <div>
+            <label for="registerRole" class="block text-sm font-medium text-gray-700">Role</label>
+            <select id="registerRole" class="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm"><option value="user">User</option><option value="admin">Admin</option></select>
+            <p id="adminInfo" class="text-xs text-gray-500 mt-1 hidden">หมายเหตุ: สามารถมี Admin ได้เพียงคนเดียวในระบบ</p>
+          </div>
+          <button type="submit" class="w-full py-2 px-4 bg-green-600 text-white font-medium rounded-md hover:bg-green-700">Register</button>
+        </div>
+        <p class="text-center text-sm text-gray-600 mt-4">มีบัญชีอยู่แล้ว? <a href="#" id="showLogin" class="text-indigo-600 hover:underline">กลับไปหน้า Login</a></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const authContainer = document.getElementById('authContainer');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const loginStatus = document.getElementById('loginStatus');
+      const registerStatus = document.getElementById('registerStatus');
+      const showRegister = document.getElementById('showRegister');
+      const showLogin = document.getElementById('showLogin');
+      const registerRole = document.getElementById('registerRole');
+      const adminInfo = document.getElementById('adminInfo');
+      
+      const showGlobalLoader = () => {
+        Swal.fire({
+          title: 'กำลังตรวจสอบ...',
+          text: 'กรุณารอสักครู่',
+          showConfirmButton: false,
+          allowOutsideClick: false,
+          allowEscapeKey: false,
+          willOpen: () => {
+            Swal.showLoading();
+          }
+        });
+      };
+
+      const hideGlobalLoader = () => {
+        Swal.close();
+      };
+
+      showRegister.addEventListener('click', (e) => {
+        e.preventDefault();
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        google.script.run
+            .withSuccessHandler(adminExists => {
+                const adminOption = registerRole.querySelector('option[value="admin"]');
+                if(adminExists) {
+                    adminOption.disabled = true;
+                    registerRole.value = 'user';
+                    adminInfo.classList.remove('hidden');
+                } else {
+                    adminOption.disabled = false;
+                    adminInfo.classList.add('hidden');
+                }
+            })
+            .checkForAdmin();
+      });
+
+      showLogin.addEventListener('click', (e) => {
+        e.preventDefault();
+        registerForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+      });
+
+      registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        showGlobalLoader();
+        const username = document.getElementById('registerUsername').value;
+        const password = document.getElementById('registerPassword').value;
+        const role = registerRole.value;
+        google.script.run
+          .withSuccessHandler(response => {
+            hideGlobalLoader();
+            Swal.fire('สำเร็จ', response, 'success').then(() => showLogin.click());
+          })
+          .withFailureHandler(error => {
+            hideGlobalLoader();
+            Swal.fire('ผิดพลาด', error.message, 'error');
+          })
+          .registerUser({ username, password, role });
+      });
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        showGlobalLoader();
+        const username = document.getElementById('loginUsername').value;
+        const password = document.getElementById('loginPassword').value;
+        google.script.run
+          .withSuccessHandler(result => {
+              sessionStorage.setItem('sessionToken', result.token);
+              sessionStorage.setItem('webAppUrl', result.url);
+              
+              hideGlobalLoader();
+              
+              authContainer.innerHTML = `
+                <div class="w-full max-w-md bg-white p-8 rounded-lg shadow-lg text-center">
+                  <h2 class="text-2xl font-bold text-green-600">Login Successful!</h2>
+                  <p class="text-gray-600 mt-2 mb-6">เข้าสู่ระบบสำเร็จ</p>
+                  <button 
+                    onclick="window.top.location.href='${result.url}?page=${result.role}'"
+                    class="w-full py-3 px-4 bg-indigo-600 text-white font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    เข้าสู่ Dashboard
+                  </button>
+                </div>`;
+          })
+          .withFailureHandler(error => {
+              hideGlobalLoader();
+              loginStatus.textContent = error.message;
+          })
+          .loginUser({ username, password });
+       });
+    });
+  </script>
+</body>
+</html>
